@@ -54,7 +54,7 @@ function detectDoorScript() {
 
 const DETECTED_DOOR = detectDoorScript()
 
-/** The model the Mac door resolves for its vision role, for the settings page. */
+/** The model the macOS door resolves for its vision role, for the settings page. */
 function detectDoorModel() {
   if (!DETECTED_DOOR) return null
   try {
@@ -86,12 +86,12 @@ const DEFAULT_CONFIG = Object.freeze({
 const PROFILES = new Set(['screenshot', 'document', 'freeform'])
 const LANGUAGES = new Set(['en', 'user'])
 const BALANCERS = new Set(['builtin', 'custom'])
-// Built-in balancer targets the RTX station itself (llama-swap + its Ollama).
-// On the Mac the custom balancer uses scripts/local_model_door.py instead.
+// Built-in balancer targets the Linux server: llama-swap owns the wrapped model.
+// On macOS the custom balancer uses the local gate instead.
 const LLAMA_SWAP_URL = 'http://127.0.0.1:8081'
-// RTX has no local-models gate installed; the built-in balancer is the only
-// owner of the station's Ollama there. The gate remains the preferred path.
-const RTX_OLLAMA_URL = 'http://127.0.0.1:11434'
+// There is no local-models gate on the server; the built-in balancer is the only
+// owner of the server Ollama there. The gate remains the preferred path.
+const FALLBACK_OLLAMA_URL = 'http://127.0.0.1:11434'
 
 const PROMPTS = {
   screenshot: [
@@ -506,7 +506,7 @@ export function apply(ctx, rawConfig) {
   }
 
   /**
-   * Built-in balancer for the RTX station: llama-swap owns the wrapped model,
+   * Built-in balancer for the Linux server: llama-swap owns the wrapped model,
    * Ollama owns the recognizer. The plugin unloads the wrapped model before
    * recognition and the recognizer afterwards, so the next wrapped request
    * loads its model back — a double swap without restarting any service.
@@ -544,10 +544,10 @@ export function apply(ctx, rawConfig) {
         logWarn(ctx, 'балансировщик: выгрузка распознавателя через гейт не выполнена', error?.message ?? error)
       }
     }
-    // RTX profile: no governor gate; unload the recognizer through its own
+    // Server profile: no governor gate; unload the recognizer through its own
     // Ollama so the wrapped llama-swap model gets the VRAM back.
     try {
-      await fetch(`${RTX_OLLAMA_URL}/api/generate`, {
+      await fetch(`${FALLBACK_OLLAMA_URL}/api/generate`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ model: recognizer.model, prompt: '', keep_alive: 0 }),

@@ -8,3 +8,8 @@ coverage/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.dump
+*.sql.gz
+cache.json

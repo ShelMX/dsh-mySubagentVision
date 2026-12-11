@@ -261,7 +261,7 @@ test('save rejects a shadow provider before normalization drops it', async () =>
   assert.equal(state.edits.length, 0)
 })
 
-test('save accepts the custom (Mac) balancer with an existing door script', async () => {
+test('save accepts the custom (macOS) balancer with an existing door script', async () => {
   const { ctx, state } = makeCtx()
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'myvision-lock-'))
   const script = path.join(dir, 'door.py')
@@ -376,7 +376,7 @@ test('the built-in balancer unloads the wrapped model and then the recognizer', 
   assert.match(delegated, /red rectangle/i)
 })
 
-test('the built-in balancer falls back to RTX Ollama when no gate is installed', async () => {
+test('the built-in balancer falls back to server Ollama when no gate is installed', async () => {
   const { ctx, state } = makeCtx()
   const originalGet = ctx.get
   ctx.get = name => name === 'localModels' ? undefined : originalGet(name)
@@ -422,7 +422,7 @@ test('the custom gate path asks local-models for the chosen model', async () => 
   assert.match(JSON.stringify(state.calls.at(-1).messages), /gate red rectangle/)
 })
 
-test('the custom door path really spawns the script with the Mac lane', async () => {
+test('the custom door path really spawns the script with the macOS lane', async () => {
   const { ctx, state } = makeCtx()
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'myvision-door-'))
   const script = path.join(dir, 'door.py')
@@ -472,7 +472,7 @@ test('/test accepts an unsaved draft config and honors its language', async () =
   assert.match(recognition.messages[0].content[0].text, /Answer in English/)
 })
 
-test('client settings keeps a primary save, a locked Mac door path and test progress', async () => {
+test('client settings keeps a primary save, a locked macOS door path and test progress', async () => {
   const source = await fs.readFile(new URL('../client.js', import.meta.url), 'utf8')
   assert.match(source, /myvision-button primary/)
   assert.match(source, /readOnly: doorLocked/)

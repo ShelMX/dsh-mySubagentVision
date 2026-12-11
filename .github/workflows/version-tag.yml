@@ -1,0 +1,42 @@
+name: version-tag
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: version ↔ tag ↔ CHANGELOG
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          git rev-parse -q --verify "refs/tags/$tag" >/dev/null || {
+            echo "::error::no tag $tag"; exit 1; }
+
+          tag_version=$(git show "$tag:package.json" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).version")
+          test "$tag_version" = "$version" || {
+            echo "::error::tag $tag has version $tag_version"; exit 1; }
+
+          grep -q "^## \[$version\]" CHANGELOG.md || {
+            echo "::error::CHANGELOG has no [$version]"; exit 1; }
+          grep -q '^## \[Unreleased\]' CHANGELOG.md || {
+            echo "::error::CHANGELOG has no [Unreleased]"; exit 1; }
+
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { f=1; next }
+            f && /^## \[/ { exit }
+            f && /^Номер: (patch|minor|major) — / { ok=1 }
+            f && /^Принято: / { accepted=1 }
+            END { exit (ok && accepted) ? 0 : 1 }
+          ' CHANGELOG.md || {
+            echo "::error::release needs 'Номер:' and 'Принято:'"; exit 1; }

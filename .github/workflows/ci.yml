@@ -33,6 +33,9 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Secret scan
+        run: python3 scripts/repo_secret_scan.py .
+
       - name: Package contents
         run: npm pack --dry-run
 

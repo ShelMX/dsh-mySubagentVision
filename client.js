@@ -236,8 +236,8 @@ window.__ModuleLoader__.load({
                 patch({ balancer, recognizer: { ...rec, kind: balancer === 'custom' ? 'door' : 'provider' } })
               },
             },
-            option('builtin', 'Встроенный (llama-swap + Ollama, RTX)'),
-            option('custom', 'Кастомный (Mac: локальная дверь)'))),
+            option('builtin', 'Встроенный (llama-swap + Ollama, Linux)'),
+            option('custom', 'Кастомный (macOS: локальная дверь)'))),
           draft.balancer === 'custom'
             ? h('div', null,
               h('div', { className: 'myvision-row' },
@@ -304,7 +304,7 @@ window.__ModuleLoader__.load({
             : null,
           h('div', { className: 'myvision-hint' },
             'Встроенный балансировщик выгружает обёрнутую модель из llama-swap перед распознаванием и распознаватель из Ollama после. '
-            + 'Следующий запрос к обёрнутой модели загружает её обратно. Кастомный режим — это Mac и локальная дверь.'),
+            + 'Следующий запрос к обёрнутой модели загружает её обратно. Кастомный режим — это macOS и локальная дверь.'),
           h('div', { className: 'myvision-hint' },
             'В списке только модели, которые сами сообщают поддержку изображений. Галочка «vision» в настройках DSH на это не влияет.')),
 

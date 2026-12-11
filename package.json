@@ -1,8 +1,8 @@
 {
   "name": "dsh-mySubagentVision",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "DSH plugin: external vision for text-only models — shadow provider routes, cached descriptions, vision_ask tool, Mac local-models gate and RTX balancer.",
+  "description": "DSH plugin: external vision for text-only models — shadow provider routes, cached descriptions, vision_ask tool, macOS local-models gate, Linux balancer.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
