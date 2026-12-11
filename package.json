@@ -1,0 +1,63 @@
+{
+  "name": "dsh-mySubagentVision",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DSH plugin: external vision for text-only models — shadow provider routes, cached descriptions, vision_ask tool, Mac local-models gate and RTX balancer.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "docs",
+    "design"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.15"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "ShelMX",
+    "url": "https://github.com/ShelMX"
+  },
+  "homepage": "https://github.com/ShelMX/dsh-mySubagentVision#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShelMX/dsh-mySubagentVision.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ShelMX/dsh-mySubagentVision/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "vision",
+    "image",
+    "ollama",
+    "llama-swap",
+    "local-models"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

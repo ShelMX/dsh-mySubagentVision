@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MySubagentVision — external vision",
+    "description": "Text-only models receive image descriptions from a chosen vision model: shadow provider routes, cache, and a vision_ask tool. Configured on the plugin page."
+  }
+}

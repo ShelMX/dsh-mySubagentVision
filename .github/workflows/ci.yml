@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax
+        run: |
+          node --check client.js
+          node --check index.js
+
+      - name: Test
+        run: npm test
+
+      - name: Package contents
+        run: npm pack --dry-run
+
+      - name: Client guard — no direct Ollama access
+        run: |
+          if grep -nE '11434|11435|/api/(chat|generate|embed|tags|ps)' client.js; then
+            echo 'client.js must not talk to Ollama directly'; exit 1
+          fi
