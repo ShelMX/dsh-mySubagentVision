@@ -36,6 +36,12 @@ jobs:
       - name: Secret scan
         run: python3 scripts/repo_secret_scan.py .
 
+      - name: Verify install contract
+        run: bash scripts/verify.sh
+
+      - name: Package
+        run: npm pack --dry-run
+
       - name: Package contents
         run: npm pack --dry-run
 
